@@ -4,6 +4,19 @@ A small, commented colorscheme plugin to copy and change.
 It works as it is: the example colours are Ayu Mirage.
 Needs Neovim 0.12 or newer (for `vim.pack`).
 
+## Try the template as it is
+
+The template is a working colorscheme named `mytheme`. To see it, add to your
+`init.lua`:
+
+```lua
+vim.pack.add({ "https://github.com/SetToNiko/colorscheme-template.nvim" })
+vim.cmd.colorscheme("mytheme")
+```
+
+To make your own theme from it, go to
+[Make your own colorscheme](#make-your-own-colorscheme-step-by-step).
+
 ## Using a theme made from this template
 
 Put this in your `init.lua`:
@@ -113,7 +126,7 @@ require("ocean").setup({})
 vim.cmd.colorscheme("ocean")
 ```
 
-Switch back to `vim.pack.add` once it is on GitHub (step 6).
+Switch back to `vim.pack.add` once it is on GitHub (step 7).
 
 ### 3. Change the colours
 
@@ -154,7 +167,49 @@ Useful commands:
 | `:help hl-Visual` | explains a built-in group (any name after `hl-`) |
 | `:so $VIMRUNTIME/syntax/hitest.vim` | shows every group in its own colours |
 
-### 5. Add your own option (optional)
+### 5. Test your theme
+
+**a. Check that it loads with no errors.** Run this in a shell. If it prints
+nothing, the theme loaded fine. If something is wrong, it prints the error with
+a file name and line number.
+
+```sh
+nvim --headless -c "set rtp^=~/ocean.nvim" -c "colorscheme ocean" -c "qa"
+```
+
+**b. Look at it.** Open a few different files and go through this list:
+
+- [ ] Code in 2-3 languages (e.g. a `.lua`, a `.py` and a `.md` file):
+      keywords, strings, functions and comments are easy to tell apart
+- [ ] Comments are readable, but quieter than code
+- [ ] `v` to select text: the selection is clearly visible
+- [ ] `/word` to search: the matches stand out
+- [ ] The completion menu (start typing in insert mode) is readable
+- [ ] Errors and warnings from your LSP (make a typo on purpose)
+- [ ] `:vsplit`: you can see which window is active
+- [ ] `:terminal` and run `ls --color`: terminal colours look right
+- [ ] `:so $VIMRUNTIME/syntax/hitest.vim`: no group is unreadable
+- [ ] Your options: try `setup({ transparent = true })` and the others
+
+**c. Test it like a new user would.** This uses an empty, separate Neovim
+config (`NVIM_APPNAME`), so your own config and plugins don't hide problems.
+It downloads the theme from GitHub, so do this after step 7.
+
+```sh
+mkdir -p ~/.config/nvim-test
+cat > ~/.config/nvim-test/init.lua <<'LUA'
+vim.pack.add({ "https://github.com/yourname/ocean.nvim" })
+require("ocean").setup({})
+vim.cmd.colorscheme("ocean")
+LUA
+NVIM_APPNAME=nvim-test nvim
+```
+
+On the first start it asks to install the plugin: press `y`. To remove the test
+setup afterwards:
+`rm -rf ~/.config/nvim-test ~/.local/share/nvim-test ~/.local/state/nvim-test`
+
+### 6. Add your own option (optional)
 
 For example, a `bold_functions` option:
 
@@ -168,7 +223,7 @@ For example, a `bold_functions` option:
    ```
 3. Users can now write `setup({ bold_functions = true })`.
 
-### 6. Put it on GitHub
+### 7. Put it on GitHub
 
 1. Make an empty repo on github.com named `ocean.nvim` (no README, so the
    first push is simple).
@@ -189,7 +244,7 @@ For example, a `bold_functions` option:
 
 To get later changes on another computer, run `:lua vim.pack.update()` there.
 
-### 7. Make a light theme
+### 8. Make a light theme
 
 In `init.lua`, change `vim.o.background = "dark"` to `"light"`. Then in
 `palette.lua`, make `bg` light and `fg` dark, and order the backgrounds from
