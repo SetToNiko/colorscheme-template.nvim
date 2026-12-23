@@ -265,6 +265,9 @@ light to dark.
   line from step 2 while you develop.
 - **Colours look wrong or washed out**: your terminal may not support full
   colour. Most modern terminals do (Ghostty, kitty, WezTerm, Alacritty).
+- **A group has no colour, but there is no error**: check the spelling of the
+  palette name. `p.commnet` (typo) is `nil`, which means "no colour", so Neovim
+  doesn't complain. The names must match `palette.lua` exactly.
 - **A plugin's colours don't change**: that plugin uses its own groups. Find
   them with `:Inspect` or `:highlight <PluginName>` + Tab, then add them to the
   PLUGINS section of `groups.lua`.
